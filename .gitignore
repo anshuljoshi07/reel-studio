@@ -4,3 +4,4 @@ node_modules/
 worker/worker.json
 worker/jobs/
 *.mp4
+!.env.example
