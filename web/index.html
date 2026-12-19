@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src https: http://localhost:3000; connect-src https: http://localhost:3000; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Reel Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Reel Studio</h1>
+  <div id="status" class="status" hidden>
+    <span id="worker-dot" class="dot"></span><span id="worker-text"></span>
+    <span class="sep">·</span><span id="who"></span>
+    <button id="signout" class="link">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section id="login" class="card narrow" hidden>
+    <h2>Sign in</h2>
+    <p class="muted">Enter the passcode you were given.</p>
+    <form id="login-form">
+      <label for="code">Passcode</label>
+      <input id="code" name="code" type="password" autocomplete="current-password" required
+             placeholder="xxxx-xxxx-xxxx-xxxx" spellcheck="false">
+      <button type="submit">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="studio" hidden>
+    <form id="job-form" class="card">
+      <h2>New video</h2>
+      <fieldset id="pipelines" class="pipelines">
+        <legend>What to make</legend>
+      </fieldset>
+      <div id="lang-row" class="row">
+        <label for="lang">Language</label>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="5" required
+                placeholder="Why do potholes keep coming back every spring?"></textarea>
+      <div class="row between">
+        <span id="count" class="muted small"></span>
+        <button id="submit" type="submit">Generate</button>
+      </div>
+      <p id="job-error" class="error" role="alert"></p>
+      <p id="limits" class="muted small"></p>
+    </form>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Your videos</h2>
+        <label id="all-wrap" class="small" hidden><input id="all" type="checkbox"> Everyone's</label>
+      </div>
+      <p id="empty" class="muted">Nothing yet. Generated videos appear here.</p>
+      <ul id="jobs" class="jobs"></ul>
+    </section>
+  </section>
+</main>
+
+<template id="job-tpl">
+  <li class="job">
+    <div class="row between">
+      <span class="pill"></span>
+      <span class="meta muted small"></span>
+    </div>
+    <p class="prompt"></p>
+    <p class="progress small"></p>
+    <video controls playsinline preload="metadata" hidden></video>
+    <div class="row actions">
+      <a class="download" download hidden>Download</a>
+      <button class="cancel link" hidden>Cancel</button>
+      <details class="log" hidden><summary class="small">Log</summary><pre></pre></details>
+    </div>
+  </li>
+</template>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+:root {
+  --bg: #f6f6f4; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e3df;
+  --accent: #2f5bea; --ok: #1f8a4c; --warn: #b7791f; --bad: #c53030;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141416; --card: #1d1d20; --ink: #ededf0; --muted: #a0a0a8; --line: #2e2e33; --accent: #7b9bff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--line); background: var(--card); }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+main { max-width: 760px; margin: 0 auto; padding: 1.25rem clamp(.75rem, 3vw, 1.5rem) 3rem; display: grid; gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+.narrow { max-width: 420px; width: 100%; margin: 3rem auto; }
+label { display: block; font-weight: 600; font-size: .9rem; margin: .75rem 0 .35rem; }
+input[type=password], textarea, select { width: 100%; font: inherit; color: inherit; background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: .6rem .7rem; }
+textarea { resize: vertical; min-height: 7rem; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .6rem 1.1rem;
+  background: var(--accent); color: #fff; cursor: pointer; margin-top: .75rem; min-height: 44px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.link { background: none; color: var(--accent); padding: .25rem .4rem; margin: 0; min-height: 0; font-weight: 500; }
+.row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.row label { margin: 0; }
+.row select { width: auto; }
+.between { justify-content: space-between; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.error { color: var(--bad); min-height: 1.2em; margin: .5rem 0 0; }
+.pipelines { border: 0; padding: 0; margin: 0 0 .5rem; display: grid; gap: .5rem; }
+.pipelines legend { font-weight: 600; font-size: .9rem; margin-bottom: .35rem; }
+.choice { display: flex; gap: .65rem; align-items: flex-start; font-weight: 400; margin: 0;
+  border: 1px solid var(--line); border-radius: 10px; padding: .65rem .8rem; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--accent); }
+.choice.off { opacity: .55; cursor: not-allowed; }
+.choice input { margin-top: .3rem; }
+.status { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.sep { color: var(--muted); }
+.dot { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; background: var(--muted); }
+.dot.on { background: var(--ok); } .dot.busy { background: var(--warn); } .dot.off { background: var(--bad); }
+.jobs { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.job { border: 1px solid var(--line); border-radius: 10px; padding: .85rem; }
+.job .prompt { margin: .5rem 0 .25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.job .progress { margin: 0; color: var(--muted); }
+.job video { width: 100%; max-height: 70vh; border-radius: 8px; background: #000; margin-top: .5rem; }
+.job pre { white-space: pre-wrap; font-size: .75rem; max-height: 14rem; overflow: auto; }
+.actions { margin-top: .4rem; }
+.actions a { color: var(--accent); font-weight: 600; }
+.pill { font-size: .8rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; background: var(--line); }
+.pill.done { background: #d8f3e3; color: #14532d; } .pill.running { background: #fdeccd; color: #6b4410; }
+.pill.failed { background: #fbdcdc; color: #7f1d1d; }
+@media (prefers-color-scheme: dark) {
+  .pill.done { background: #133a24; color: #a7f3c4; } .pill.running { background: #3e2c0d; color: #fcd99a; }
+  .pill.failed { background: #3f1515; color: #fca5a5; }
+}

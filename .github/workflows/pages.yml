@@ -1,0 +1,42 @@
+name: Deploy page to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the page at the Vercel API
+        env:
+          API_BASE: ${{ vars.API_BASE }}
+        run: |
+          test -n "$API_BASE" || { echo "Set the repository variable API_BASE to the Vercel API URL"; exit 1; }
+          case "$API_BASE" in https://*) ;; *) echo "API_BASE must start with https://"; exit 1;; esac
+          API_BASE="${API_BASE%/}"
+          printf 'window.REEL_STUDIO_API = "%s";\n' "$API_BASE" > web/config.js
+          # production CSP: only this API, no localhost
+          sed -i "s#connect-src https: http://localhost:3000;#connect-src $API_BASE;#; s#media-src https: http://localhost:3000;#media-src https://*.blob.vercel-storage.com;#" web/index.html
+          grep -q "connect-src $API_BASE;" web/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

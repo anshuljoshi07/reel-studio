@@ -1,0 +1,23 @@
+# systemd unit for the DGX worker. Install:
+#   sudo cp reel-studio-worker.service /etc/systemd/system/
+#   sudo systemctl edit reel-studio-worker     # set User= and the Environment lines
+#   sudo systemctl enable --now reel-studio-worker
+#   journalctl -u reel-studio-worker -f
+[Unit]
+Description=Reel Studio worker (pulls video jobs from the Vercel API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=CHANGE_ME
+WorkingDirectory=/srv/reel-studio/worker
+EnvironmentFile=/etc/reel-studio/worker.env
+ExecStart=/usr/bin/python3 /srv/reel-studio/worker/worker.py --config /srv/reel-studio/worker/worker.json
+Restart=always
+RestartSec=15
+# A job is stopped (SIGTERM to its process group) on shutdown and marked failed.
+TimeoutStopSec=60
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

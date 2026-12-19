@@ -1,0 +1,51 @@
+{
+  "name": "dgx",
+  "jobs_dir": "/srv/reel-studio/jobs",
+  "pipelines": {
+    "chalktalk_viral": {
+      "cwd": "/srv/chalktalk",
+      "cmd": ["/srv/chalktalk/.venv/bin/python", "-m", "vidpipe.produce",
+              "--subject={prompt}", "--mode=viral", "--lang={lang}",
+              "--backend=ollama", "--slug={slug}"],
+      "env": {"OLLAMA_SSH": "", "OLLAMA_HOST": "http://127.0.0.1:11436"},
+      "output": {"stdout_json": "project", "join": "out.mp4"},
+      "timeout_min": 90
+    },
+    "chalktalk_standard": {
+      "cwd": "/srv/chalktalk",
+      "cmd": ["/srv/chalktalk/.venv/bin/python", "-m", "vidpipe.produce",
+              "--subject={prompt}", "--mode=standard", "--lang={lang}",
+              "--backend=ollama", "--slug={slug}"],
+      "env": {"OLLAMA_SSH": "", "OLLAMA_HOST": "http://127.0.0.1:11436"},
+      "output": {"stdout_json": "project", "join": "out.mp4"},
+      "timeout_min": 150
+    },
+    "dgx_rich_reel": {
+      "enabled": false,
+      "_note": "Point cmd at the deployed rich-shot entry point, which is not in the public repos. It must take the prompt and leave one mp4 that output can find.",
+      "cwd": "/srv/dgx-reel-gen",
+      "cmd": ["/srv/dgx-reel-gen/.venv/bin/python", "-m", "vidpipe.produce",
+              "--subject={prompt}", "--mode=viral", "--lang={lang}",
+              "--backend=ollama", "--slug={slug}"],
+      "env": {"VIDPIPE_STYLE": "rich", "OLLAMA_SSH": ""},
+      "output": {"stdout_json": "project", "join": "out.mp4"},
+      "timeout_min": 180
+    },
+    "motion_clip": {
+      "_note": "Noone-labs run.py: writes a one-shot config, keyframe (Z-Image) then Wan 2.2 TI2V video, 1280x720.",
+      "cwd": "/srv/Noone-labs",
+      "write": [{
+        "path": "{job_dir}/shots.json",
+        "json": {
+          "project": "Reel Studio",
+          "width": 1280, "height": 736, "frames": 81, "fps": 24, "steps": 24,
+          "shots": [{"id": "{slug}", "title": "Reel Studio request", "seed": 30103011,
+                     "keyframe": "{prompt}", "motion": "{prompt}"}]
+        }
+      }],
+      "cmd": ["python3", "run.py", "--config={job_dir}/shots.json", "--shot={slug}"],
+      "output": {"path": "/srv/Noone-labs/deliverables/{slug}_720p.mp4"},
+      "timeout_min": 120
+    }
+  }
+}
